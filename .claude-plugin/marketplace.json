@@ -1,0 +1,19 @@
+{
+  "name": "lecun-skills",
+  "owner": { "name": "AminBlg", "url": "https://github.com/AminBlg" },
+  "description": "Nine reasoning-framework skills built on Yann LeCun's research concepts.",
+  "plugins": [
+    {
+      "name": "lecun-skills",
+      "source": "./",
+      "displayName": "LeCun Skills",
+      "description": "Nine reasoning frameworks: world models, energy-based decisions, adversarial stress-testing, first-principles, hierarchical reasoning, planning, self-supervised learning, hallucination control, objective-driven goal pursuit.",
+      "version": "1.0.0",
+      "author": { "name": "AminBlg" },
+      "homepage": "https://github.com/AminBlg/LeCunSkills",
+      "repository": "https://github.com/AminBlg/LeCunSkills",
+      "license": "MIT",
+      "keywords": ["reasoning", "prompts", "lecun", "world-model", "first-principles", "agent-skills"]
+    }
+  ]
+}

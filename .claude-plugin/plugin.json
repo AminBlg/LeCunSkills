@@ -1,0 +1,11 @@
+{
+  "name": "lecun-skills",
+  "displayName": "LeCun Skills",
+  "description": "Nine reasoning frameworks for Claude built on Yann LeCun's research concepts: world models, energy-based decisions, adversarial stress-testing, first-principles analysis, hierarchical reasoning, planning, self-supervised learning, hallucination control, and objective-driven goal pursuit.",
+  "version": "1.0.0",
+  "author": { "name": "AminBlg" },
+  "homepage": "https://github.com/AminBlg/LeCunSkills",
+  "repository": "https://github.com/AminBlg/LeCunSkills",
+  "license": "MIT",
+  "keywords": ["reasoning", "prompts", "lecun", "world-model", "first-principles", "agent-skills"]
+}
