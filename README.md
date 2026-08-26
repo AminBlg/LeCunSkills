@@ -1,78 +1,52 @@
-<p align="center">
-  <strong>🧠 stop using AI like a faster Google. make it reason like a thinking partner.</strong>
-</p>
+# LeCun Skills
 
-<p align="center">
-  Nine agent skills that force structured reasoning, built on <a href="https://en.wikipedia.org/wiki/Yann_LeCun">Yann LeCun</a>'s research concepts:<br>
-  world models, energy-based decisions, adversarial training, hierarchical representation, objective-driven AI.<br>
-  Each skill turns a one-shot answer into an explicit reasoning procedure.
-</p>
+Nine agent skills that force structured reasoning. Each skill turns a vague request into an explicit procedure: build a world model, score the options, attack the plan, label each claim.
 
-<p align="center">
-  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/SKILL.md-open_standard-blue?style=flat" alt="Agent Skills"></a>
-  <img src="https://img.shields.io/badge/skills-9-blueviolet?style=flat" alt="9 skills">
-  <img src="https://img.shields.io/badge/version-1.0.0-blue?style=flat" alt="version 1.0.0">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat" alt="MIT"></a>
-  <a href="https://github.com/AminBlg/LeCunSkills/stargazers"><img src="https://img.shields.io/github/stars/AminBlg/LeCunSkills?style=flat&logo=github&color=yellow" alt="GitHub stars"></a>
-</p>
+The prompts come from a [thread by @heynavtoor](https://x.com/heynavtoor/status/2037543526746198083) (March 2026). The thread built nine prompts around Yann LeCun's published research ideas: world models, energy-based models, JEPA, and objective-driven AI. Yann LeCun did not write these prompts and does not endorse this repo.
 
----
+The skills use the [Agent Skills standard](https://agentskills.io). They work in Claude Code, Cursor, VS Code Copilot, Codex, Gemini CLI, and other harnesses that read SKILL.md. MIT license, no dependencies.
 
-> **Attribution.** These prompts are **not written by, affiliated with, or endorsed by Yann LeCun.** They were adapted from a [community thread by @heynavtoor](https://x.com/heynavtoor/status/2037543526746198083) (March 2026) that packaged nine prompts around LeCun's published research ideas — world models, energy-based models, JEPA, and objective-driven AI. This repo turns those prompts into installable, auto-triggering agent skills.
-
-Works in every harness that speaks the [Agent Skills standard](https://agentskills.io): Claude Code, Cursor, VS Code Copilot, OpenAI Codex, Gemini CLI, Goose, OpenCode, and more. One folder per skill, no dependencies, MIT.
-
-## 🧩 The nine skills
-
-| Skill | LeCun concept | Use it when |
-|---|---|---|
-| [`lecun-world-model`](skills/lecun-world-model/SKILL.md) | World models | "What happens if…" / "why is X happening" — causal reasoning with hidden variables and second-order effects |
-| [`lecun-planning`](skills/lecun-planning/SKILL.md) | Multi-step planning | Any long or multi-part answer — decompose goals and map dependencies before the first word |
-| [`lecun-energy-decision`](skills/lecun-energy-decision/SKILL.md) | Energy-based models | "X or Y?" — score 5-7 options against goals and constraints, detect local minima, pick by regret minimization |
-| [`lecun-self-supervised`](skills/lecun-self-supervised/SKILL.md) | Self-supervised learning | "Teach me X" — prediction exercises, misconception traps, teach-back instead of a wall of text |
-| [`lecun-hallucination-destroyer`](skills/lecun-hallucination-destroyer/SKILL.md) | Grounding critique | Factual answers you'll act on — every claim labeled VERIFIED / PROBABLE / INFERRED / SPECULATIVE |
-| [`lecun-hierarchical`](skills/lecun-hierarchical/SKILL.md) | Hierarchical representation | Strategy + tactics mixed — reason from civilizational forces down to this-week actions |
-| [`lecun-adversarial`](skills/lecun-adversarial/SKILL.md) | Adversarial training | Before committing to a plan — steel-man the opposition, black swans, competitor response |
-| [`lecun-first-principles`](skills/lecun-first-principles/SKILL.md) | First-principles tradition | When "best practice" smells like received wisdom — audit the evidence, rebuild from ground truth |
-| [`lecun-objective-driven`](skills/lecun-objective-driven/SKILL.md) | Objective-driven AI | Concrete goals — scored action proposals, feedback loops, correction protocol |
-
-## 📦 Install
+## Install
 
 ```bash
 npx skills add AminBlg/LeCunSkills
 ```
 
-The [skills CLI](https://github.com/vercel-labs/skills) detects your agents and installs for the ones you pick. Install a single skill:
+To install one skill:
 
 ```bash
 npx skills add AminBlg/LeCunSkills@lecun-adversarial
 ```
 
-**Claude Code plugin**: this repo is also a plugin marketplace. Run:
+Claude Code can also install the repo as a plugin:
 
 ```
 /plugin marketplace add AminBlg/LeCunSkills
 /plugin install lecun-skills@lecun-skills
 ```
 
-**Claude.ai** (paid plans): download any `skills/<name>/SKILL.md`, then **Settings → Customize → Skills → Upload**.
+For claude.ai (paid plans): download a `skills/<name>/SKILL.md` file, then upload it in Settings > Customize > Skills.
 
-## 🔥 The idea
+## The skills
 
-Most prompts use AI as retrieval. LeCun's core critique of LLMs is that they generate one token at a time with no plan, no world model, and no calibrated uncertainty. Each skill here compensates behind the scenes with an explicit procedure:
+| Skill | Use it for |
+|---|---|
+| [`lecun-world-model`](skills/lecun-world-model/SKILL.md) | Causal questions. Separates facts from assumptions, finds hidden variables, predicts second-order effects. |
+| [`lecun-planning`](skills/lecun-planning/SKILL.md) | Long answers. Decomposes goals and maps dependencies before the first word. |
+| [`lecun-energy-decision`](skills/lecun-energy-decision/SKILL.md) | Decisions. Scores 5-7 options against goals and constraints, then picks by regret minimization. |
+| [`lecun-self-supervised`](skills/lecun-self-supervised/SKILL.md) | Learning a topic. Prediction exercises, misconception traps, and a teach-back test. |
+| [`lecun-hallucination-destroyer`](skills/lecun-hallucination-destroyer/SKILL.md) | Factual answers. Labels each claim VERIFIED, PROBABLE, INFERRED, or SPECULATIVE. |
+| [`lecun-hierarchical`](skills/lecun-hierarchical/SKILL.md) | Strategy questions. Reasons at five levels, from industry forces down to this week's actions. |
+| [`lecun-adversarial`](skills/lecun-adversarial/SKILL.md) | Plans before commitment. Steel-mans the opposition, runs black-swan and competitor scenarios. |
+| [`lecun-first-principles`](skills/lecun-first-principles/SKILL.md) | Received wisdom. Audits the evidence behind each belief, then rebuilds from ground truth. |
+| [`lecun-objective-driven`](skills/lecun-objective-driven/SKILL.md) | Concrete goals. Generates scored action proposals with a feedback loop and correction protocol. |
 
-- ❌ "Write me a marketing plan"
-- ✅ Build a world model of the market, simulate interventions, predict second-order effects, flag low-confidence steps
+Each skill triggers when a matching task appears. You can also invoke one by name.
 
-- ❌ "Give me advice on this decision"
-- ✅ Generate 5-7 options, score compatibility with goals and hard constraints, check for local-minimum traps, minimize regret
+## Credits
 
-The skills trigger automatically when a matching task appears (causal question → world model, decision → energy-based analysis, plan you're excited about → adversarial attack), or invoke one by name.
+- Prompt frameworks: [@heynavtoor](https://x.com/heynavtoor), [original thread](https://x.com/heynavtoor/status/2037543526746198083)
+- Research concepts: Yann LeCun, [A Path Towards Autonomous Machine Intelligence](https://openreview.net/pdf?id=BZ5a1r-kVsf)
+- Packaging: [AminBlg](https://github.com/AminBlg)
 
-## 🙏 Credits
-
-- Prompt frameworks: [@heynavtoor](https://x.com/heynavtoor) — [original thread](https://x.com/heynavtoor/status/2037543526746198083)
-- Research concepts: Yann LeCun ([A Path Towards Autonomous Machine Intelligence](https://openreview.net/pdf?id=BZ5a1r-kVsf), JEPA, energy-based models)
-- Skill packaging: [AminBlg](https://github.com/AminBlg)
-
-MIT. See [LICENSE](LICENSE).
+[MIT](LICENSE).
